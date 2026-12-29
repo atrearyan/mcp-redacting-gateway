@@ -31,7 +31,12 @@ FILES = sorted(
     for path in ROOT.rglob("*")
     if path.is_file()
     and path.suffix in {".py", ".json", ".md", ".toml", ".txt", ".yaml", ".yml"}
-    and ".venv" not in path.parts
+    # Skip tool caches and build output (.venv, .pytest_cache, *.egg-info), but
+    # keep .github, which is part of the repository.
+    and not any(
+        (part.startswith(".") and part != ".github") or part.endswith(".egg-info")
+        for part in path.relative_to(ROOT).parts
+    )
 )
 ALLOWED_NETWORKS = [
     ipaddress.ip_network(net)
