@@ -111,13 +111,9 @@ _TENANT_NORMAL_FORMS = frozenset(
 # Restored values in these arguments are escaped for UDM string literals.
 UDM_QUERY_ARGS = frozenset({("udm_search", "query"), ("summarize_entity", "query")})
 
-DEFAULT_GTI_COMMAND = [
-    "uv",
-    "run",
-    "--directory",
-    str(Path(__file__).resolve().parents[3] / "server" / "gti"),
-    "gti_mcp",
-]
+# The published GTI MCP server from google/mcp-security. Set GTI_MCP_COMMAND to
+# run another build, for example a local checkout.
+DEFAULT_GTI_COMMAND = ["uvx", "--from", "gti-mcp", "gti_mcp"]
 
 
 class Status(enum.StrEnum):
